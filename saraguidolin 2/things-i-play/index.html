@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>things i play — Sara Guidolin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;1,100;1,200;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-y: scroll; }
+    body { background: #fff; color: #111; font-family: 'Josefin Sans', sans-serif; font-weight: 300; min-height: 100vh; position: relative; }
+
+        /* ── HEADER ── */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      position: fixed; top: 0; left: 0; right: 0;
+      background: transparent; z-index: 9999;
+      pointer-events: none;
+    }
+    header a, header .lang-sw a { pointer-events: all; }
+    .nav-logo img { height: 40px; width: auto; mix-blend-mode: multiply; display: block; }
+    .lang-sw { display: flex; align-items: center; gap: 0; }
+    .lang-sw a { display: flex; align-items: center; text-decoration: none; opacity: 0.35; transition: opacity 0.2s; }
+    .lang-sw a:hover, .lang-sw a.active { opacity: 1; }
+    .lang-sw a img { height: 26px; width: auto; mix-blend-mode: multiply; display: block; }
+    .lang-sw .sep-img { height: 26px; width: auto; mix-blend-mode: multiply; display: block; opacity: 0.2; margin: 0 3px; }
+
+    /* ── TABS — centered in header row, no background ── */
+    .tabs {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: center; gap: 3rem;
+      padding: 1rem 0;
+      background: transparent;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .tab { cursor: pointer; opacity: 0.2; transition: opacity 0.2s; pointer-events: all; }
+    .tab.active { opacity: 1; }
+    .tab:hover { opacity: 0.55; }
+    .tab img { height: 50px; width: auto; mix-blend-mode: multiply; display: block; filter: drop-shadow(0 0 6px rgba(255,255,255,1)); }
+
+    /* ── SECTIONS ── */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ── PLAY SECTION: scattered canvas ── */
+    .canvas {
+      position: relative;
+      width: 100%;
+      min-height: 220vh;
+      padding-top: 14rem;
+    }
+
+    .item {
+      position: absolute;
+      overflow: hidden;
+    }
+    .item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.25s ease;
+    }
+    .item:hover img { transform: scale(1.03); }
+
+    .item.clickable { cursor: pointer; }
+
+    .play-btn {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.88);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+      font-size: 0.8rem; color: #111;
+      padding-left: 3px;
+    }
+
+    .item .cap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.5rem 0.7rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.55));
+      color: #fff; opacity: 0; transition: opacity 0.2s;
+      font-size: 0.62rem; line-height: 1.5;
+    }
+    .item:hover .cap { opacity: 1; }
+    .item .cap .sub { opacity: 0.65; font-size: 0.55rem; margin-top: 2px; }
+
+    /* ── CV SECTION ── */
+    .cv-page {
+      padding: 8rem 10vw 6rem;
+      max-width: 1100px;
+    }
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5vw;
+    }
+    .cv-col-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 2.5rem;
+      padding-bottom: 0.8rem;
+    }
+    .cv-entry { margin-bottom: 1.8rem; }
+    .cv-year { font-size: 0.6rem; color: #bbb; margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+    .cv-name { font-size: 0.82rem; line-height: 1.5; }
+    .cv-sub { font-size: 0.7rem; color: #888; line-height: 1.5; margin-top: 0.15rem; }
+    .cv-link { color: #111; text-decoration: none; border-bottom: 0.5px solid #ccc; transition: border-color 0.2s; }
+    .cv-link:hover { border-color: #111; }
+
+    /* ── MODAL ── */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999; align-items: center; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-inner { position: relative; width: min(960px, 94vw); }
+    .vwrap { position: relative; padding-bottom: 56.25%; height: 0; }
+    .vwrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .mclose { position: absolute; top: -2.4rem; right: 0; color: #fff; font-size: 1.2rem; cursor: pointer; background: none; border: none; opacity: 0.5; transition: opacity 0.2s; letter-spacing: 0.1em; }
+    .mclose:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="nav-logo"><img src="../images/saraguidolin_logo.png" alt="Sara Guidolin"></a>
+  <div class="lang-sw">
+    <a href="../things-i-play/" class="active"><img src="../images/lang-en.png" alt="en"></a>
+    <img class="sep-img" src="../images/lang-sep.png" alt="">
+    <a href="#"><img src="../images/lang-it.png" alt="it"></a>
+    <img class="sep-img" src="../images/lang-sep.png" alt="">
+    <a href="#"><img src="../images/lang-nl.png" alt="nl"></a>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('solo',this)">
+    <img src="../images/menu-play.png" alt="things i play">
+  </div>
+  <div class="tab" onclick="show('cv',this)">
+    <img src="../images/tab-cv.png" alt="cv">
+  </div>
+</div>
+
+<!-- ══ PLAY ══ -->
+<div class="section active" id="solo">
+  <div class="canvas">
+
+    <!-- Roode Bioscoop — large, center-left -->
+    <div class="item clickable" style="width:38vw; left:20vw; top:26vh; transform:rotate(-1deg);" onclick="openVideo('wExgjlR20yo')">
+      <img src="https://img.youtube.com/vi/wExgjlR20yo/maxresdefault.jpg" alt="Roode Bioscoop" onerror="this.src='https://img.youtube.com/vi/wExgjlR20yo/hqdefault.jpg'">
+      <div class="play-btn">▶</div>
+      <div class="cap">Live @ Roode Bioscoop × Amarte<div class="sub">Amsterdam</div></div>
+    </div>
+
+    <!-- Album cover — top right -->
+    <div class="item" style="width:16vw; left:62vw; top:23vh; transform:rotate(2deg);">
+      <a href="https://saraguidolin.bandcamp.com/album/everything-i-thought-on-monday" target="_blank">
+        <img src="../images/music-cover.jpg" alt="Everything I Thought on Monday">
+        <div class="cap">Everything I Thought on Monday<div class="sub">2024 — Bandcamp →</div></div>
+      </a>
+    </div>
+
+    <!-- Bethlem Kirke — top far right -->
+    <div class="item clickable" style="width:18vw; left:80vw; top:30vh; transform:rotate(-2.5deg);" onclick="openVideo('Ri430X47Ed8')">
+      <img src="../images/music/bethlem-thumb.jpg" alt="Bethlem Kirke">
+      <div class="play-btn">▶</div>
+      <div class="cap">Beatrice Sberna & Gabriel de Oliveira<div class="sub">Bethlem Kirke × Amarte</div></div>
+    </div>
+
+    <!-- Presskit — left -->
+    <div class="item" style="width:17vw; left:3vw; top:54vh; transform:rotate(1.5deg);">
+      <a href="https://www.bimhuis.nl/en/calendar/an-intergalactic-night-sun-mi-hong-luis-lopes-luan-buleshkaj-sara-guidolin-friends-ernst-glerum" target="_blank">
+        <img src="../images/music/presskit-1.jpg" alt="Bimhuis">
+        <div class="cap">Bimhuis — An Intergalactic Night<div class="sub">Amsterdam</div></div>
+      </a>
+    </div>
+
+    <!-- Mirtilla @ Orbits — center -->
+    <div class="item clickable" style="width:28vw; left:24vw; top:70vh; transform:rotate(-1.5deg);" onclick="openVideo('MjZ5zlF6_50')">
+      <img src="../images/music/mirtilla-collage.jpg" alt="Mirtilla">
+      <div class="play-btn">▶</div>
+      <div class="cap">Mirtilla @ Orbits Festival 2025<div class="sub">w/ Katerina Orfanoudaki</div></div>
+    </div>
+
+    <!-- Carta Pestœ — right -->
+    <div class="item clickable" style="width:24vw; left:57vw; top:64vh; transform:rotate(2deg);" onclick="openVideo('3EQPEtR6wN8')">
+      <img src="../images/music/carta-pesto-live.jpg" alt="Carta Pestœ">
+      <div class="play-btn">▶</div>
+      <div class="cap">Carta Pestœ @ Circusbende<div class="sub">Photo: Reiner Bonis</div></div>
+    </div>
+
+    <!-- SSS live — bottom left -->
+    <div class="item" style="width:20vw; left:8vw; top:123vh; transform:rotate(-1deg);">
+      <a href="https://shapeshiftsound.bandcamp.com/album/sss-live-at-wiel-klanken" target="_blank">
+        <img src="../images/music/sss-live.jpg" alt="SSS">
+        <div class="cap">SSS (Saturno Santos Something)<div class="sub">Photo: Manon Verplancke</div></div>
+      </a>
+    </div>
+
+    <!-- SSS cover — bottom center -->
+    <div class="item" style="width:14vw; left:36vw; top:136vh; transform:rotate(2.5deg);">
+      <a href="https://shapeshiftsound.bandcamp.com/album/sss-live-at-wiel-klanken" target="_blank">
+        <img src="../images/music/sss-cover.jpg" alt="SSS cover">
+        <div class="cap">SSS Live at Wiel Klanken<div class="sub">Bandcamp →</div></div>
+      </a>
+    </div>
+
+
+
+    <!-- Mostro cover — bottom right, larger -->
+    <div class="item" style="width:24vw; left:70vw; top:102vh; transform:rotate(1.5deg);">
+      <a href="https://invernoestate.bandcamp.com/track/mostro" target="_blank">
+        <img src="../images/music/brigadera-cover.jpg" alt="Brigadera — Mostro">
+        <div class="cap">Brigadera — Mostro<div class="sub">Cello — Bandcamp →</div></div>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ CV ══ -->
+<div class="section" id="cv">
+  <div class="cv-page">
+    <div class="cv-grid">
+
+      <!-- col 1: education + releases -->
+      <div>
+        <p class="cv-col-title">education</p>
+
+        <div class="cv-entry">
+          <p class="cv-year">2022 — 2025</p>
+          <p class="cv-name">Master in Vocal Jazz</p>
+          <p class="cv-sub">Conservatorium van Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2020 — 2022</p>
+          <p class="cv-name">BA Jazz Vocals</p>
+          <p class="cv-sub">Conservatorio G. Verdi, Milan<br>110/110 cum laude with distinction</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2019 — 2020</p>
+          <p class="cv-name">DAMS</p>
+          <p class="cv-sub">Università di Bologna</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2012 — 2018</p>
+          <p class="cv-name">Classical cello</p>
+          <p class="cv-sub">Conservatorio G. Verdi, Milan</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2005 — 2012</p>
+          <p class="cv-name">Piano, choir & cello</p>
+          <p class="cv-sub">Scuola di Musica "Il Classico", Milan</p>
+        </div>
+
+        <br><br>
+        <p class="cv-col-title">releases</p>
+
+        <div class="cv-entry">
+          <p class="cv-year">2024</p>
+          <p class="cv-name"><a class="cv-link" href="https://saraguidolin.bandcamp.com/album/everything-i-thought-on-monday" target="_blank"><em>Everything I Thought on Monday</em></a></p>
+          <p class="cv-sub">Album — Bandcamp</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">forthcoming</p>
+          <p class="cv-name"><a class="cv-link" href="https://shapeshiftsound.bandcamp.com/album/sss-live-at-wiel-klanken" target="_blank">SSS Live at Wiel Klanken</a></p>
+          <p class="cv-sub">Synths</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">—</p>
+          <p class="cv-name"><a class="cv-link" href="https://invernoestate.bandcamp.com/track/mostro" target="_blank">Brigadera — Mostro</a></p>
+          <p class="cv-sub">Cello</p>
+        </div>
+      </div>
+
+      <!-- col 2: performances -->
+      <div>
+        <p class="cv-col-title">performances</p>
+
+        <div class="cv-entry">
+          <p class="cv-year">2025</p>
+          <p class="cv-name"><a class="cv-link" href="https://www.bimhuis.nl/en/calendar/an-intergalactic-night-sun-mi-hong-luis-lopes-luan-buleshkaj-sara-guidolin-friends-ernst-glerum" target="_blank">Bimhuis — An Intergalactic Night</a></p>
+          <p class="cv-sub">Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2025</p>
+          <p class="cv-name"><a class="cv-link" href="https://orbits.amsterdam" target="_blank">Orbits Festival</a></p>
+          <p class="cv-sub">Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2025</p>
+          <p class="cv-name"><a class="cv-link" href="https://spaceistheplace.eu/event/outer-space/" target="_blank">Outer Space Festival</a></p>
+          <p class="cv-sub">Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2025</p>
+          <p class="cv-name"><a class="cv-link" href="https://youtu.be/wExgjlR20yo" target="_blank">Roode Bioscoop × Amarte</a></p>
+          <p class="cv-sub">Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2025</p>
+          <p class="cv-name">Spring Festival SITP × Cinetol</p>
+          <p class="cv-sub">Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2025</p>
+          <p class="cv-name">Museum Nacht — Treehouse NDSM</p>
+          <p class="cv-sub">Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2025</p>
+          <p class="cv-name"><a class="cv-link" href="https://youtu.be/3EQPEtR6wN8" target="_blank">Carta Pestœ @ Circusbende</a></p>
+          <p class="cv-sub">Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2025</p>
+          <p class="cv-name"><a class="cv-link" href="https://murfmurw.com/artiesten-2025/carta-pesto/" target="_blank">Paradox — Murw/murf</a></p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2022</p>
+          <p class="cv-name">Europafest</p>
+          <p class="cv-sub">Bucharest</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2019</p>
+          <p class="cv-name"><a class="cv-link" href="https://www.premiolelioluttazzi.it/2019/06/13/finali-alla-casa-del-jazz/" target="_blank">Premio Lelio Luttazzi</a></p>
+          <p class="cv-sub">Casa del Jazz, Rome</p>
+        </div>
+      </div>
+
+      <!-- col 3: projects + teaching -->
+      <div>
+        <p class="cv-col-title">projects</p>
+
+        <div class="cv-entry">
+          <p class="cv-name">Carta Pestœ</p>
+          <p class="cv-sub">w/ Marco Luparia, Beatrice Sberna<br>Electronics, voice, piano<br><a class="cv-link" href="https://murfmurw.com/artiesten-2025/carta-pesto/" target="_blank">murfmurw.com →</a></p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-name">Mirtilla</p>
+          <p class="cv-sub">w/ Katerina Orfanoudaki (harpsichord)<br>Baroque & creative improvisation</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-name" style="color:#aaa;">As side</p>
+          <p class="cv-sub">Ingoma Yesintu (Zenzele Mthembu-Salter)<br>SSS (Gabriel de Oliveira)</p>
+        </div>
+
+        <br><br>
+        <p class="cv-col-title">teaching</p>
+
+        <div class="cv-entry">
+          <p class="cv-year">2026 — present</p>
+          <p class="cv-name">MeMo Amsterdam</p>
+          <p class="cv-sub">Cellist-performer, early childhood</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2024 — present</p>
+          <p class="cv-name">Stichting Muziek Academie</p>
+          <p class="cv-sub">Singing, songwriting, piano — Amsterdam</p>
+        </div>
+        <div class="cv-entry">
+          <p class="cv-year">2019 — present</p>
+          <p class="cv-name">Private lessons</p>
+          <p class="cv-sub">Piano & singing, all ages</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL ══ -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeVideo()">
+  <div class="modal-inner">
+    <button class="mclose" onclick="closeVideo()">✕ close</button>
+    <div class="vwrap">
+      <iframe id="mframe" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  function show(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+  function openVideo(id) {
+    document.getElementById('mframe').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1';
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeVideo() {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('mframe').src = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
+</script>
+</body>
+</html>

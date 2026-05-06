@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching — Sara Guidolin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;1,100;1,200;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-y: scroll; }
+    body { background: #fff; color: #111; font-family: 'Josefin Sans', sans-serif; font-weight: 300; min-height: 100vh; }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2rem;
+      position: fixed; top: 0; left: 0; right: 0;
+      background: #fff; z-index: 999;
+      border-bottom: 0.5px solid #f0f0f0;
+    }
+    .nav-logo img { height: 40px; width: auto; mix-blend-mode: multiply; display: block; }
+    .lang-sw { display: flex; align-items: center; }
+    .lang-sw a { display: flex; align-items: center; text-decoration: none; opacity: 0.35; transition: opacity 0.2s; }
+    .lang-sw a:hover, .lang-sw a.active { opacity: 1; }
+    .lang-sw a img { height: 26px; width: auto; mix-blend-mode: multiply; display: block; }
+    .lang-sw .sep-img { height: 26px; width: auto; mix-blend-mode: multiply; display: block; opacity: 0.2; margin: 0 3px; }
+
+    .page { max-width: 960px; margin: 0 auto; padding: 9rem 2.5rem 6rem; }
+
+    /* INTRO */
+    .intro { margin-bottom: 5rem; padding-bottom: 3rem; border-bottom: 0.5px solid #e8e8e8; }
+    .intro h1 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 200; line-height: 1.15; margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+    .intro p { font-size: 0.9rem; line-height: 1.9; color: #555; max-width: 54ch; }
+
+    /* LESSONS */
+    .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 5rem; padding-bottom: 3rem; border-bottom: 0.5px solid #e8e8e8; }
+    .label { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: #aaa; margin-bottom: 1.2rem; display: block; font-weight: 400; }
+    .lesson-title { font-size: 1.5rem; font-weight: 200; margin-bottom: 1.8rem; letter-spacing: -0.01em; }
+    .lesson-block { margin-bottom: 1.5rem; }
+    .lesson-block-title { font-size: 0.72rem; font-weight: 400; color: #111; margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .lesson-block p { font-size: 0.82rem; color: #666; line-height: 1.8; }
+
+    /* PRACTICAL */
+    .practical { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 5rem; padding-bottom: 3rem; border-bottom: 0.5px solid #e8e8e8; }
+    .prac-value { font-size: 0.85rem; line-height: 1.7; color: #111; }
+    .prac-value strong { font-weight: 300; font-size: 1.3rem; display: block; margin-bottom: 0.15rem; letter-spacing: -0.01em; }
+
+    /* EXPERIENCE */
+    .experience { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 5rem; padding-bottom: 3rem; border-bottom: 0.5px solid #e8e8e8; }
+    .cv-entry { margin-bottom: 1.4rem; }
+    .cv-year { font-size: 0.65rem; color: #bbb; margin-bottom: 0.25rem; letter-spacing: 0.04em; }
+    .cv-name { font-size: 0.85rem; line-height: 1.5; font-weight: 300; }
+    .cv-sub { font-size: 0.75rem; color: #888; line-height: 1.5; margin-top: 0.1rem; }
+
+    /* CONTACT */
+    .contact-label { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: #aaa; margin-bottom: 1.2rem; display: block; font-weight: 400; }
+    .contact p { font-size: 0.85rem; color: #666; line-height: 1.85; max-width: 44ch; margin-bottom: 1.8rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.6rem; }
+    .contact-link { font-size: 0.95rem; color: #111; text-decoration: none; border-bottom: 0.5px solid #111; padding-bottom: 2px; display: inline-block; transition: opacity 0.2s; font-weight: 300; }
+    .contact-link:hover { opacity: 0.4; }
+    .contact-note { font-size: 0.72rem; color: #aaa; margin-top: 0.3rem; }
+
+    footer { border-top: 0.5px solid #e8e8e8; padding: 1.2rem 2.5rem; font-size: 0.6rem; color: #bbb; letter-spacing: 0.1em; text-transform: uppercase; display: flex; justify-content: space-between; }
+
+    @media (max-width: 700px) {
+      .lessons, .experience { grid-template-columns: 1fr; gap: 2.5rem; }
+      .practical { grid-template-columns: 1fr 1fr; }
+      .page { padding: 8rem 1.4rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="nav-logo"><img src="../images/saraguidolin_logo.png" alt="Sara Guidolin"></a>
+  <div class="lang-sw">
+    <a href="../teaching/" class="active"><img src="../images/lang-en.png" alt="en"></a>
+    <img class="sep-img" src="../images/lang-sep.png" alt="">
+    <a href="#"><img src="../images/lang-it.png" alt="it"></a>
+    <img class="sep-img" src="../images/lang-sep.png" alt="">
+    <a href="#"><img src="../images/lang-nl.png" alt="nl"></a>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- INTRO -->
+  <div class="intro">
+    <h1>Piano, singing<br>& songwriting</h1>
+    <p>Sara Guidolin is a pianist, vocalist and cellist based in Amsterdam. She offers individual lessons in piano, singing and songwriting for children and adults of all levels — in person in Amsterdam or online from anywhere in the world.</p>
+  </div>
+
+  <!-- LESSONS -->
+  <div class="lessons">
+    <div>
+      <div class="lesson-title">Piano</div>
+      <div class="lesson-block">
+        <p class="lesson-block-title">For all levels</p>
+        <p>Lessons start from the very beginning — no prior experience needed. Sara builds a solid foundation through games, ear training and pieces the student actually wants to play. Music has to be something fun that teaches you to be methodic in a comfortable way.</p>
+      </div>
+      <div class="lesson-block">
+        <p class="lesson-block-title">Repertoire</p>
+        <p>Classical pieces, jazz harmony, songs from their playlist. The repertoire adapts to the student's taste and curiosity. Sara has both a classical background and jazz — she'll be happy to help you with whatever your goals are.</p>
+      </div>
+      <div class="lesson-block">
+        <p class="lesson-block-title">Reading music</p>
+        <p>Introduced gradually alongside playing by ear. The priority is joy and confidence first.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="lesson-title">Singing</div>
+      <div class="lesson-block">
+        <p class="lesson-block-title">For all levels</p>
+        <p>Students build a natural and confident relationship with their voice — learning songs by heart, developing ear training, and enjoying music without pressure.</p>
+      </div>
+      <div class="lesson-block">
+        <p class="lesson-block-title">Technique</p>
+        <p>Breathing, posture and vocal technique are introduced gently and adapted to the student's age and development.</p>
+      </div>
+      <div class="lesson-block">
+        <p class="lesson-block-title">Repertoire</p>
+        <p>Folk songs, pop, musical theatre — or whatever the student loves. The voice works best when it's singing something meaningful.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRACTICAL -->
+  <div class="practical">
+    <div>
+      <span class="label">first lesson</span>
+      <p class="prac-value"><strong>€ 50</strong>one hour</p>
+    </div>
+    <div>
+      <span class="label">monthly rate</span>
+      <p class="prac-value"><strong>€ 200</strong>4 lessons/month<br>billed at the start<br>of each month</p>
+    </div>
+    <div>
+      <span class="label">location</span>
+      <p class="prac-value">In person in Amsterdam<br>(home visits available)<br>or online worldwide</p>
+    </div>
+    <div>
+      <span class="label">languages</span>
+      <p class="prac-value">Italian<br>English<br>Dutch</p>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="experience">
+    <div>
+      <span class="label">teaching experience</span>
+      <div class="cv-entry">
+        <p class="cv-year">2026 — present</p>
+        <p class="cv-name">MeMo Amsterdam</p>
+        <p class="cv-sub">Cellist-performer in early childhood settings</p>
+      </div>
+      <div class="cv-entry">
+        <p class="cv-year">2024 — present</p>
+        <p class="cv-name">Stichting Muziek Academie, Amsterdam</p>
+        <p class="cv-sub">Singing, songwriting & piano</p>
+      </div>
+      <div class="cv-entry">
+        <p class="cv-year">2019 — present</p>
+        <p class="cv-name">Private lessons</p>
+        <p class="cv-sub">Piano & singing — children and adults, all ages</p>
+      </div>
+    </div>
+
+    <div>
+      <span class="label">education</span>
+      <div class="cv-entry">
+        <p class="cv-year">2022 — 2025</p>
+        <p class="cv-name">Master in Vocal Jazz</p>
+        <p class="cv-sub">Conservatorium van Amsterdam</p>
+      </div>
+      <div class="cv-entry">
+        <p class="cv-year">2020 — 2022</p>
+        <p class="cv-name">BA Jazz Vocals</p>
+        <p class="cv-sub">Conservatorio G. Verdi, Milan — 110/110 cum laude</p>
+      </div>
+      <div class="cv-entry">
+        <p class="cv-year">2012 — 2018</p>
+        <p class="cv-name">Classical cello, pre-academic</p>
+        <p class="cv-sub">Conservatorio G. Verdi, Milan</p>
+      </div>
+      <div class="cv-entry">
+        <p class="cv-year">2005 — 2012</p>
+        <p class="cv-name">Piano, choir & cello</p>
+        <p class="cv-sub">Scuola di Musica "Il Classico", Milan</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact">
+    <span class="contact-label">get in touch</span>
+    <p>Interested in lessons? Write to Sara to check availability. The first lesson is €50 — if it's a good fit, lessons continue at €200/month (4 weekly lessons), billed at the start of each month.</p>
+    <div class="contact-links">
+      <div>
+        <a href="mailto:sara.guidolin@icloud.com" class="contact-link">sara.guidolin@icloud.com</a>
+      </div>
+      <div>
+        <a href="https://wa.me/31619135330" class="contact-link" target="_blank">WhatsApp +31 06 19135330</a>
+        <p class="contact-note">WhatsApp preferred for first contact</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>Sara Guidolin</span>
+  <span>Amsterdam</span>
+</footer>
+
+</body>
+</html>

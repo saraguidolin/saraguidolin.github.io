@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft — Sara Guidolin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;1,200;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .craft-item { display: flex; flex-direction: column; gap: 0.5rem; }
+    .craft-item img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+    .craft-item .craft-label {
+      font-size: 0.72rem;
+      color: var(--gray);
+      font-weight: 300;
+    }
+    .craft-note {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 300;
+    }
+    @media (max-width: 768px) {
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="../images/saraguidolin_logo.png" alt="Sara Guidolin" style="height:44px;">
+    </a>
+    <ul class="nav-links">
+      <li><a href="../music/"><img src="../images/menu-music.png" alt="music"></a></li>
+      <li><a href="../teaching/"><img src="../images/menu-teaching.png" alt="teaching"></a></li>
+      <li><a href="../info/"><img src="../images/menu-info.png" alt="info"></a></li>
+      <li><a href="../craft/" class="active"><img src="../images/menu-craft.png" alt="craft"></a></li>
+      <li class="lang-switcher">
+        <a href="../craft/" class="active">en</a>
+        <span>·</span>
+        <a href="#">it</a>
+        <span>·</span>
+        <a href="#">nl</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="page-wrap">
+
+    <div class="page-header fade">
+      <img src="../images/menu-craft.png" alt="craft" style="height:44px;">
+    </div>
+
+    <!-- ILLUSTRATIONS -->
+    <div class="section-block fade-2">
+      <span class="label">illustrations &amp; drawings</span>
+      <br>
+      <div class="craft-grid">
+        <div class="craft-item">
+          <img src="../images/craft/craft-5.jpg" alt="Everything I Thought on Monday — album artwork">
+          <span class="craft-label">Everything I Thought on Monday — album artwork</span>
+        </div>
+        <div class="craft-item">
+          <img src="../images/craft/craft-3.jpg" alt="Illustration detail">
+          <span class="craft-label">Illustration detail</span>
+        </div>
+        <div class="craft-item">
+          <img src="../images/craft/craft-4.jpg" alt="Illustration detail">
+          <span class="craft-label">Illustration detail</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CROCHET & TEXTILE -->
+    <div class="section-block">
+      <span class="label">crochet &amp; textile</span>
+      <br>
+      <div class="craft-grid">
+        <div class="craft-item">
+          <img src="../images/craft/craft-1.jpg" alt="">
+          <span class="craft-label">—</span>
+        </div>
+        <div class="craft-item">
+          <img src="../images/craft/craft-2.jpg" alt="">
+          <span class="craft-label">—</span>
+        </div>
+        <!-- more items here when you have photos -->
+      </div>
+      <br>
+      <p class="craft-note">more pieces coming soon — contact to inquire</p>
+    </div>
+
+    <!-- SHOP / CONTACT -->
+    <div class="section-block">
+      <span class="label">shop</span>
+      <p style="max-width:48ch;">Handmade objects available to buy directly — crochet, knitting, textile work and prints. Made in Amsterdam.</p>
+      <br>
+      <a href="mailto:sara.guidolin@autistici.org">sara.guidolin@autistici.org</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>Sara Guidolin</span>
+    <span>Amsterdam</span>
+  </footer>
+
+</body>
+</html>

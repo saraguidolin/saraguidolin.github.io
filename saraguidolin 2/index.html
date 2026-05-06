@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sara Guidolin</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: #fff; overflow: hidden; }
+
+    .stage { width: 100vw; height: 100vh; position: relative; }
+
+    /* Hero — shifted up so make fits below */
+    .hero-img {
+      position: absolute;
+      top: 44%; left: 50%;
+      transform: translate(-50%, -50%);
+      height: 55vh;
+      width: auto;
+      mix-blend-mode: multiply;
+      animation: fadeIn 0.7s ease both;
+      pointer-events: none;
+    }
+
+    /* All floating links */
+    a.fl {
+      position: absolute;
+      z-index: 10;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    a.fl:hover { opacity: 0.35; }
+    a.fl img { mix-blend-mode: multiply; display: block; }
+
+    /* Name — top left */
+    .l-name { top: 1.8rem; left: 2rem; }
+    .l-name img { height: 65px; }
+
+    /* Contact — top right, always visible */
+    .l-contact { top: 1.8rem; right: 2rem; }
+    .l-contact img { height: 44px; }
+
+    /* things i play — left of hero, slightly above center */
+    .l-play {
+      top: 35%;
+      right: 67%;
+      transform: translateY(-50%);
+    }
+    .l-play img { height: 110px; }
+
+    /* things i teach — right of hero, slightly below center */
+    .l-teach {
+      top: 52%;
+      left: 66%;
+      transform: translateY(-50%);
+    }
+    .l-teach img { height: 110px; }
+
+    /* things i make — below hero, centered */
+    .l-make {
+      top: 76%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .l-make img { height: 110px; }
+
+    /* Languages — bottom right corner */
+    .langs {
+      position: absolute;
+      bottom: 1.2rem; right: 1.8rem;
+      display: flex; align-items: center; gap: 5px;
+      z-index: 10;
+    }
+    .langs a { text-decoration: none; transition: opacity 0.2s; }
+    .langs a img { height: 26px; width: auto; mix-blend-mode: multiply; opacity: 0.45; display: block; transition: opacity 0.2s; }
+    .langs a:hover img, .langs a.active img { opacity: 1; }
+    .langs .sep { width: 1px; height: 18px; background: #bbb; display: block; }
+
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    @media (max-width: 700px) {
+      html,body { overflow: auto; }
+      .stage { height: auto; min-height: 100vh; }
+      .hero-img { position: relative; top:auto; left:auto; transform:none; width:78vw; height:auto; margin:5rem auto 0; display:block; }
+      .l-name { top:.8rem; left:.8rem; }
+      .l-name img { height:44px; }
+      .l-contact { top:.8rem; right:.8rem; }
+      .l-contact img { height:30px; }
+      .l-play,.l-teach,.l-make { position:relative; top:auto; left:auto; right:auto; bottom:auto; display:inline-block; }
+      .mobile-links { display:flex; flex-wrap:wrap; gap:1.5rem 2rem; justify-content:center; padding:1.5rem; }
+      .langs { position:relative; bottom:auto; right:auto; justify-content:center; padding:1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="stage">
+
+  <img src="images/hero.png" alt="" class="hero-img">
+
+  <!-- Name top left -->
+  <a href="/" class="fl l-name">
+    <img src="images/saraguidolin_logo.png" alt="Sara Guidolin" style="height:55px;">
+  </a>
+
+  <!-- Contact top right — always visible -->
+  <a href="mailto:sara.guidolin@autistici.org" class="fl l-contact">
+    <img src="images/menu-contact.png" alt="contact">
+  </a>
+
+  <!-- things i play — top left, near arm -->
+  <a href="things-i-play/" class="fl l-play">
+    <!-- placeholder until you send the PNG -->
+    <img src="images/menu-play.png" alt="things i play">
+  </a>
+
+  <!-- things i teach — right mid -->
+  <a href="teaching/" class="fl l-teach">
+    <img src="images/menu-teach.png" alt="things i teach">
+  </a>
+
+  <!-- things i make — bottom right -->
+  <a href="make/" class="fl l-make">
+    <img src="images/menu-make.png" alt="things i make">
+  </a>
+
+  <!-- Languages bottom right -->
+  <div class="langs">
+    <a href="/" class="active"><img src="images/lang-en.png" alt="en"></a>
+    <span class="sep"></span>
+    <a href="/it/"><img src="images/lang-it.png" alt="it"></a>
+    <span class="sep"></span>
+    <a href="/nl/"><img src="images/lang-nl.png" alt="nl"></a>
+  </div>
+
+</div>
+</body>
+</html>
